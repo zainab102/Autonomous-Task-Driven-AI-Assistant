@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Task-Driven AI Assistant</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        #progress {
+            display: none;
+            margin: 20px 0;
+        }
+
+        progress {
+            width: 100%;
+            height: 20px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            border-left: 4px solid #667eea;
+        }
+
+        #history {
+            margin-top: 40px;
+        }
+
+        #history h2 {
+            color: #4a5568;
+        }
+
+        #history-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        #history-list li {
+            background: #edf2f7;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: #e2e8f0;
+        }
+
+        .dark-mode .container {
+            background: #2d3748;
+        }
+
+        .dark-mode h1,
+        .dark-mode h2 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode p {
+            color: #a0aec0;
+        }
+
+        .dark-mode #result {
+            background: #4a5568;
+            color: #e2e8f0;
+        }
+
+        .dark-mode #history-list li {
+            background: #4a5568;
+        }
+
+        .toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="toggle" onclick="toggleDarkMode()">🌙</button>
+    <div class="container">
+        <h1>Autonomous Task-Driven AI Assistant</h1>
+        <p>Enter a goal, and the AI will break it into tasks, execute them, and generate a report.</p>
+        <div class="input-group">
+            <input type="text" id="goal" placeholder="e.g., Find me internships and summarize top 5." size="50">
+            <button onclick="executeGoal()">Execute Goal</button>
+        </div>
+        <div id="progress">
+            <progress id="progress-bar" value="0" max="100"></progress>
+        </div>
+        <div id="result"></div>
+        <div id="history">
+            <h2>Execution History</h2>
+            <ul id="history-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        let history = [];
+        let isDarkMode = false;
+
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            document.querySelector('.toggle').innerText = isDarkMode ? '☀️' : '🌙';
+        }
+
+        async function executeGoal() {
+            const goal = document.getElementById('goal').value;
+            if (!goal) return alert('Please enter a goal.');
+            document.getElementById('result').innerText = 'Processing...';
+            document.getElementById('progress').style.display = 'block';
+            document.getElementById('progress-bar').value = 0;
+
+            // Simulate task decomposition and execution
+            const tasks = [
+                'Decomposing goal into actionable tasks',
+                'Searching for internships on LinkedIn',
+                'Searching for internships on Indeed',
+                'Searching for internships on Glassdoor',
+                'Analyzing and summarizing top 5 internships'
+            ];
+
+            let results = [];
+            const totalTasks = tasks.length;
+            for (let i = 0; i < tasks.length; i++) {
+                const task = tasks[i];
+                // Mock tool execution
+                const result = `Executed: ${task} - Found relevant data.`;
+                results.push(result);
+                document.getElementById('progress-bar').value = ((i + 1) / totalTasks) * 100;
+                await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate delay
+            }
+
+            const report = `Goal: ${goal}\n\nTasks Executed:\n${results.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n\nFinal Report: Based on the searches, here are the top 5 internships:\n1. Software Engineer Intern at Google\n2. Data Analyst Intern at Microsoft\n3. Marketing Intern at Amazon\n4. Product Manager Intern at Apple\n5. UX Designer Intern at Facebook\n\nAll positions are remote-friendly and offer competitive stipends.`;
+            document.getElementById('result').innerText = report;
+            document.getElementById('progress').style.display = 'none';
+
+            // Add to history
+            history.unshift({ goal, report, timestamp: new Date().toLocaleString() });
+            updateHistory();
+        }
+
+        function updateHistory() {
+            const list = document.getElementById('history-list');
+            list.innerHTML = history.slice(0, 5).map(item => `<li><strong>${item.timestamp}</strong><br>Goal: ${item.goal}<br>Report: ${item.report.substring(0, 200)}...</li>`).join('');
+        }
+    </script>
+</body>
+
+</html>
